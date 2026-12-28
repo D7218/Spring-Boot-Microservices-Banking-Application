@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>User Service</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Segoe UI', sans-serif; background: #f0f4f8; color: #333; }
+    header { background: #0f9d58; color: white; padding: 24px 40px; display: flex; justify-content: space-between; align-items: center; }
+    header h1 { font-size: 1.8rem; }
+    header p { margin-top: 6px; opacity: 0.85; font-size: 0.95rem; }
+    .docs-btn { background: white; color: #0f9d58; font-weight: 600; padding: 10px 20px; border-radius: 6px; text-decoration: none; font-size: 0.9rem; white-space: nowrap; }
+    .container { max-width: 900px; margin: 40px auto; padding: 0 20px; }
+    .info-bar { display: flex; gap: 16px; margin-bottom: 32px; flex-wrap: wrap; }
+    .badge { background: white; border-radius: 8px; padding: 12px 20px; box-shadow: 0 1px 4px rgba(0,0,0,0.1); font-size: 0.9rem; }
+    .badge span { font-weight: 600; color: #0f9d58; }
+    h2 { font-size: 1.2rem; margin-bottom: 16px; color: #444; border-left: 4px solid #0f9d58; padding-left: 10px; }
+    .endpoint { background: white; border-radius: 8px; padding: 16px 20px; margin-bottom: 12px; box-shadow: 0 1px 4px rgba(0,0,0,0.08); display: flex; align-items: flex-start; gap: 14px; }
+    .method { font-weight: 700; font-size: 0.8rem; padding: 4px 10px; border-radius: 4px; min-width: 60px; text-align: center; color: white; }
+    .GET    { background: #34a853; }
+    .POST   { background: #1a73e8; }
+    .PUT    { background: #f9ab00; }
+    .PATCH  { background: #9c27b0; }
+    .ep-info .path { font-family: monospace; font-size: 0.95rem; font-weight: 600; }
+    .ep-info .desc { font-size: 0.85rem; color: #666; margin-top: 4px; }
+    footer { text-align: center; padding: 30px; color: #999; font-size: 0.85rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>👤 User Service</h1>
+      <p>Manages users — registration, profile updates, and account associations.</p>
+    </div>
+    <a class="docs-btn" href="Docs/org/training/user/service/package-summary.html">📚 JavaDocs</a>
+  </header>
+  <div class="container">
+    <div class="info-bar">
+      <div class="badge">Port: <span>8082</span></div>
+      <div class="badge">Base Path: <span>/api/users</span></div>
+      <div class="badge">DB: <span>user_service (MySQL)</span></div>
+      <div class="badge">Auth: <span>Keycloak</span></div>
+    </div>
+
+    <h2>API Endpoints</h2>
+
+    <div class="endpoint">
+      <span class="method POST">POST</span>
+      <div class="ep-info">
+        <div class="path">/api/users/register</div>
+        <div class="desc">Register a new user (also creates Keycloak identity)</div>
+      </div>
+    </div>
+    <div class="endpoint">
+      <span class="method GET">GET</span>
+      <div class="ep-info">
+        <div class="path">/api/users</div>
+        <div class="desc">Retrieve all users</div>
+      </div>
+    </div>
+    <div class="endpoint">
+      <span class="method GET">GET</span>
+      <div class="ep-info">
+        <div class="path">/api/users/{userId}</div>
+        <div class="desc">Get user details by user ID</div>
+      </div>
+    </div>
+    <div class="endpoint">
+      <span class="method GET">GET</span>
+      <div class="ep-info">
+        <div class="path">/api/users/auth/{authId}</div>
+        <div class="desc">Get user by Keycloak auth ID</div>
+      </div>
+    </div>
+    <div class="endpoint">
+      <span class="method PUT">PUT</span>
+      <div class="ep-info">
+        <div class="path">/api/users/{id}</div>
+        <div class="desc">Update user details</div>
+      </div>
+    </div>
+    <div class="endpoint">
+      <span class="method PATCH">PATCH</span>
+      <div class="ep-info">
+        <div class="path">/api/users/{id}</div>
+        <div class="desc">Update user status (ACTIVE / INACTIVE)</div>
+      </div>
+    </div>
+    <div class="endpoint">
+      <span class="method GET">GET</span>
+      <div class="ep-info">
+        <div class="path">/api/users/accounts/{accountId}</div>
+        <div class="desc">Get user associated with a given account ID</div>
+      </div>
+    </div>
+  </div>
+  <footer>User Service &mdash; Spring Boot Microservices Banking Application</footer>
+</body>
+</html>

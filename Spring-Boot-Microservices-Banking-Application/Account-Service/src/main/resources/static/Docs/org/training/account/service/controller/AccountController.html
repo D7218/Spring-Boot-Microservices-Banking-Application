@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AccountController</title>
+<link rel="stylesheet" type="text/css" href="../stylesheet.css" title="Style">
+<script type="text/javascript" src="../script.js"></script>
+</head>
+<body>
+<div class="header">
+<h1 class="title">Class: AccountController</h1>
+</div>
+<div class="content">
+<p>REST controller for account management operations.</p>
+<h3>Endpoints:</h3>
+<ul>
+<li>POST /accounts - Create account</li>
+<li>GET /accounts?accountNumber={accountNumber} - Get account by account number</li>
+<li>PUT /accounts?accountNumber={accountNumber} - Update account</li>
+<li>PATCH /accounts?accountNumber={accountNumber} - Update account status</li>
+<li>GET /accounts/balance?accountNumber={accountNumber} - Get account balance</li>
+<li>GET /accounts/{accountId}/transactions - Get transactions</li>
+<li>PUT /accounts/closure?accountNumber={accountNumber} - Close account</li>
+<li>GET /accounts/{userId} - Get account by user ID</li>
+</ul>
+</div>
+</body>
+</html>
