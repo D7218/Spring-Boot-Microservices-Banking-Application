@@ -16,8 +16,6 @@ public class SequenceController {
 
     /**
      * Generates an account number.
-     *
-     * @return The generated account number.
      */
     @PostMapping
     public Sequence generateAccountNumber() {
