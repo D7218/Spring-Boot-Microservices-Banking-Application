@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Transaction Service</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Segoe UI', sans-serif; background: #f0f4f8; color: #333; }
+    header { background: #e37400; color: white; padding: 24px 40px; display: flex; justify-content: space-between; align-items: center; }
+    header h1 { font-size: 1.8rem; }
+    header p { margin-top: 6px; opacity: 0.85; font-size: 0.95rem; }
+    .docs-btn { background: white; color: #e37400; font-weight: 600; padding: 10px 20px; border-radius: 6px; text-decoration: none; font-size: 0.9rem; white-space: nowrap; }
+    .container { max-width: 900px; margin: 40px auto; padding: 0 20px; }
+    .info-bar { display: flex; gap: 16px; margin-bottom: 32px; flex-wrap: wrap; }
+    .badge { background: white; border-radius: 8px; padding: 12px 20px; box-shadow: 0 1px 4px rgba(0,0,0,0.1); font-size: 0.9rem; }
+    .badge span { font-weight: 600; color: #e37400; }
+    h2 { font-size: 1.2rem; margin-bottom: 16px; color: #444; border-left: 4px solid #e37400; padding-left: 10px; }
+    .endpoint { background: white; border-radius: 8px; padding: 16px 20px; margin-bottom: 12px; box-shadow: 0 1px 4px rgba(0,0,0,0.08); display: flex; align-items: flex-start; gap: 14px; }
+    .method { font-weight: 700; font-size: 0.8rem; padding: 4px 10px; border-radius: 4px; min-width: 60px; text-align: center; color: white; }
+    .GET  { background: #34a853; }
+    .POST { background: #1a73e8; }
+    .ep-info .path { font-family: monospace; font-size: 0.95rem; font-weight: 600; }
+    .ep-info .desc { font-size: 0.85rem; color: #666; margin-top: 4px; }
+    footer { text-align: center; padding: 30px; color: #999; font-size: 0.85rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>💳 Transaction Service</h1>
+      <p>Handles deposits, withdrawals, and transaction history.</p>
+    </div>
+    <a class="docs-btn" href="Docs/org/training/transactions/package-summary.html">📚 JavaDocs</a>
+  </header>
+  <div class="container">
+    <div class="info-bar">
+      <div class="badge">Port: <span>8084</span></div>
+      <div class="badge">Base Path: <span>/transactions</span></div>
+      <div class="badge">DB: <span>transaction_service (MySQL)</span></div>
+      <div class="badge">Registry: <span>Eureka</span></div>
+    </div>
+
+    <h2>API Endpoints</h2>
+
+    <div class="endpoint">
+      <span class="method POST">POST</span>
+      <div class="ep-info">
+        <div class="path">/transactions</div>
+        <div class="desc">Add a new transaction (deposit / withdrawal)</div>
+      </div>
+    </div>
+    <div class="endpoint">
+      <span class="method POST">POST</span>
+      <div class="ep-info">
+        <div class="path">/transactions/internal?transactionReference={ref}</div>
+        <div class="desc">Create internal fund-transfer transactions (called by Fund-Transfer service)</div>
+      </div>
+    </div>
+    <div class="endpoint">
+      <span class="method GET">GET</span>
+      <div class="ep-info">
+        <div class="path">/transactions?accountId={accountId}</div>
+        <div class="desc">Get all transactions for an account</div>
+      </div>
+    </div>
+    <div class="endpoint">
+      <span class="method GET">GET</span>
+      <div class="ep-info">
+        <div class="path">/transactions/{referenceId}</div>
+        <div class="desc">Get transactions by transaction reference ID</div>
+      </div>
+    </div>
+  </div>
+  <footer>Transaction Service &mdash; Spring Boot Microservices Banking Application</footer>
+</body>
+</html>
