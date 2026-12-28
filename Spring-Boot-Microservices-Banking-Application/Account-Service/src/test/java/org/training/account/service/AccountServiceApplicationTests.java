@@ -10,7 +10,7 @@ class AccountServiceApplicationTests {
 
     @Test
     void contextLoads() {
-        assertTrue(true);
+
     }
 
 }

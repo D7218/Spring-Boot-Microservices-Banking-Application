@@ -4,6 +4,7 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.cache.annotation.Cacheable;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 import org.training.transactions.exception.AccountStatusException;
@@ -22,6 +23,7 @@ import org.training.transactions.model.response.TransactionRequest;
 import org.training.transactions.repository.TransactionRepository;
 import org.training.transactions.service.TransactionService;
 
+import javax.persistence.Id;
 import java.util.List;
 import java.util.Objects;
 import java.util.UUID;
